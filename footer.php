@@ -34,7 +34,7 @@
 		</div>
 	</div>
 	<div class="container footer-bottom">
-		<p>&copy; <?php echo esc_html(date('Y')); ?> <?php bloginfo('name'); ?>. All Rights Reserved.</p>
+		<p>&copy; <?php echo esc_html(date('Y')); ?> <?php bloginfo('name'); ?>. All Rights Reserved. Proudly powered by <a href="https://atomicnewstools.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Atomic News Tools</a>.</p>
 	</div>
 </footer>
 
