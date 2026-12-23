@@ -58,7 +58,11 @@ function np_list_thumbnail_html($post = null) {
 		// as tall as they are wide (or taller). Those get .is-tall, cropped from the top in style.css.
 		$meta = wp_get_attachment_metadata(get_post_thumbnail_id($post));
 		$tall = !empty($meta['width']) && !empty($meta['height']) && $meta['height'] >= $meta['width'];
-		return get_the_post_thumbnail($post, 'medium_large', $tall ? array('class' => 'attachment-medium_large size-medium_large wp-post-image is-tall') : '');
+		$attr = $tall ? array('class' => 'attachment-medium_large size-medium_large is-tall') : array();
+		// Send to Website can pick a better crop position for one photo (0 = top, 100 = bottom).
+		$focus = get_post_meta(get_post_thumbnail_id($post), '_stw_focus_pct', true);
+		if ($focus !== '') $attr['style'] = 'object-position: center ' . max(0, min(100, (int) $focus)) . '%';
+		return get_the_post_thumbnail($post, 'medium_large', $attr);
 	}
 	$content = $post->post_content;
 	if (preg_match('/<img[^>]+src=["\']([^"\']+)["\']/i', $content, $matches)) {
