@@ -353,6 +353,8 @@ p { margin: 0 0 1em; }
 .front-news-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
 .front-news-thumb { display: block; margin-bottom: 12px; }
 .front-news-thumb img { border-radius: 3px; aspect-ratio: 4 / 3; object-fit: cover; }
+/* Photos as tall as wide or taller: keep the top (heads) when a slot crops them. Set in np_list_thumbnail_html(). */
+img.is-tall { object-position: center top; }
 .front-news-title { font-size: 1.05rem; margin-bottom: 8px; }
 .front-news-title a:hover { color: var(--color-accent); }
 

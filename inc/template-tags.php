@@ -54,7 +54,11 @@ function np_list_thumbnail_html($post = null) {
 	$post = get_post($post);
 	if (!$post) return '';
 	if (has_post_thumbnail($post)) {
-		return get_the_post_thumbnail($post, 'medium_large');
+		// Homepage and list slots crop with object-fit: cover from the middle, which cuts heads off photos
+		// as tall as they are wide (or taller). Those get .is-tall, cropped from the top in style.css.
+		$meta = wp_get_attachment_metadata(get_post_thumbnail_id($post));
+		$tall = !empty($meta['width']) && !empty($meta['height']) && $meta['height'] >= $meta['width'];
+		return get_the_post_thumbnail($post, 'medium_large', $tall ? array('class' => 'attachment-medium_large size-medium_large wp-post-image is-tall') : '');
 	}
 	$content = $post->post_content;
 	if (preg_match('/<img[^>]+src=["\']([^"\']+)["\']/i', $content, $matches)) {
